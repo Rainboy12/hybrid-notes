@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hybrid Notes — Firebase AI Logic Hybrid Inference Demo</title>
+  <meta name="description" content="A notes app that summarises with Firebase AI Logic hybrid inference: on-device Gemini Nano when available, cloud Gemini fallback." />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "firebase/app": "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js",
+      "firebase/ai": "https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js",
+      "firebase/auth": "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js",
+      "firebase/firestore": "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js",
+      "firebase/app-check": "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Hybrid Notes</h1>
+      <p class="subtitle">
+        Notes with Firebase AI Logic <strong>hybrid inference</strong>:
+        on-device Gemini Nano when available, cloud Gemini fallback.
+      </p>
+    </header>
+
+    <section class="status card" aria-label="Status">
+      <div class="status-row" id="status-line">
+        <span class="chip" id="status-auth">Auth: starting…</span>
+        <span class="chip" id="status-device">On-device: checking…</span>
+        <span class="chip" id="status-appcheck">App Check: starting…</span>
+      </div>
+      <p class="status-note" id="status-note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Note editor</h2>
+      <label class="field">
+        <span>Title</span>
+        <input id="note-title" type="text" maxlength="200" placeholder="Note title" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>Body <span class="char-count" id="char-count">0 chars</span></span>
+        <textarea id="note-body" rows="9" placeholder="Write your note here…"></textarea>
+      </label>
+      <p class="hint" id="long-doc-hint" hidden>
+        Long document (&gt; 4,000 chars): routed to the cloud model for reliability.
+      </p>
+      <div class="actions">
+        <button id="btn-summarize" type="button">Summarize</button>
+        <button id="btn-keypoints" type="button">Key points</button>
+        <button id="btn-save" type="button" class="secondary">Save note</button>
+        <button id="btn-sample" type="button" class="secondary">Try a sample note</button>
+      </div>
+      <p class="download" id="download-progress" hidden></p>
+    </section>
+
+    <section class="card" id="result-card" hidden>
+      <h2>AI result</h2>
+      <div class="result-meta">
+        <span class="badge" id="engine-badge">—</span>
+        <span class="latency" id="latency">—</span>
+      </div>
+      <h3>Summary</h3>
+      <p class="result-text" id="result-summary">—</p>
+      <h3>Key points</h3>
+      <div class="result-text" id="result-keypoints">—</div>
+      <p class="result-error" id="result-error" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Saved notes</h2>
+      <p class="muted" id="notes-empty">No saved notes yet. Sign in happens automatically and anonymously.</p>
+      <ul class="notes-list" id="notes-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Built for the Firebase #BuildHybridAI 2026 hackathon.
+        Static site, no build step — Firebase AI Logic, Auth, Firestore and App Check.
+      </p>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
