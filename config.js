@@ -15,12 +15,12 @@
 // in this file or anywhere in the client code.
 
 export const firebaseConfig = {
-  apiKey: "REPLACE_WITH_REAL_API_KEY",
-  authDomain: "REPLACE_WITH_REAL_PROJECT_ID.firebaseapp.com",
-  projectId: "REPLACE_WITH_REAL_PROJECT_ID",
-  storageBucket: "REPLACE_WITH_REAL_PROJECT_ID.appspot.com",
-  messagingSenderId: "REPLACE_WITH_REAL_SENDER_ID",
-  appId: "REPLACE_WITH_REAL_APP_ID",
+  apiKey: "AIzaSyAw_oy6ojQbyurcB3ahK2TH27YQyIFlKJ4",
+  authDomain: "hybrid-notes-9f27b.firebaseapp.com",
+  projectId: "hybrid-notes-9f27b",
+  storageBucket: "hybrid-notes-9f27b.firebasestorage.app",
+  messagingSenderId: "620625113515",
+  appId: "1:620625113515:web:0aed731629cdedccc1a2ee",
 };
 
 // reCAPTCHA v3 site key used by App Check.
