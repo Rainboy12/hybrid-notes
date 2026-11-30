@@ -7,27 +7,27 @@ browser has it, and fall back to cloud Gemini automatically when it doesn't.
 Built for the **Firebase #BuildHybridAI 2026** hackathon
 ([Devpost](https://firebasehybridaihackathon.devpost.com/)).
 
-> **Demo video:** _link placeholder — add the YouTube URL here after recording_
+> **Demo video:** _link placeholder, add the YouTube URL here after recording_
 > (under 3 minutes, shows the app running in Chrome with the on-device badge,
 > then the cloud fallback on a browser without Gemini Nano).
 
 ## What it does
 
-- **Note editor** — title + body, prefilled with a sample note. A
+- **Note editor**, title + body, prefilled with a sample note. A
   "Try a sample note" button refills the sample any time.
-- **Summarize / Key points** — both call the *same* hybrid model with
+- **Summarize / Key points**, both call the *same* hybrid model with
   different prompts. The result shows an engine badge:
-  - `On-device (Gemini Nano)` — only when the on-device model was verified ready.
-  - `Cloud (Gemini)` — whenever the SDK falls back to the cloud, or the note
+  - `On-device (Gemini Nano)`, only when the on-device model was verified ready.
+  - `Cloud (Gemini)`, whenever the SDK falls back to the cloud, or the note
     is long (see below).
   - Inference latency (ms) is shown next to the badge.
-- **Long documents** — bodies over 4,000 characters are routed to a cloud-only
+- **Long documents**, bodies over 4,000 characters are routed to a cloud-only
   model instance on purpose (long context is more reliable in the cloud) and
   the UI says so with a hint under the editor.
-- **Save to Firestore** — saves title, body, summary, key points, engine and
+- **Save to Firestore**, saves title, body, summary, key points, engine and
   `createdAt` under the anonymous user's id. Saved notes list newest-first;
   click one to load it back into the editor, delete it with its Delete button.
-- **Status line** — live chips for auth state, on-device availability and
+- **Status line**, live chips for auth state, on-device availability and
   App Check state, plus a note line for non-fatal warnings.
 
 ## How hybrid inference works here
@@ -42,8 +42,8 @@ Built for the **Firebase #BuildHybridAI 2026** hackathon
    It is called once per page load; later clicks go straight to inference.
 3. The engine badge is honest, not decorative. On-device is claimed only when
    `window.LanguageModel.availability()` returns `"available"` after the
-   device-model init. In every other case — model missing, download failed,
-   browser without Gemini Nano — the SDK's automatic fallback is the cloud,
+   device-model init. In every other case, model missing, download failed,
+   browser without Gemini Nano, the SDK's automatic fallback is the cloud,
    so the badge says `Cloud (Gemini)`. The availability check itself is
    wrapped in `try/catch`, so the app never crashes when on-device is absent.
 4. Long documents (> 4,000 chars) use a second model created with
@@ -54,7 +54,7 @@ Built for the **Firebase #BuildHybridAI 2026** hackathon
 
 | Product | Why |
 | --- | --- |
-| **Firebase AI Logic** (formerly Vertex AI in Firebase) | Hybrid inference: `PREFER_ON_DEVICE` Gemini Nano + cloud Gemini fallback. No API keys in the client — the SDK uses the Firebase project. |
+| **Firebase AI Logic** (formerly Vertex AI in Firebase) | Hybrid inference: `PREFER_ON_DEVICE` Gemini Nano + cloud Gemini fallback. No API keys in the client, the SDK uses the Firebase project. |
 | **Authentication** | Anonymous sign-in (`signInAnonymously`) so anyone can try the app with no account, and so notes are scoped per user. |
 | **Cloud Firestore** | Stores notes at `users/{uid}/notes/{noteId}` (see rules below). |
 | **App Check** | reCAPTCHA v3 provider with a debug token during development. Enforcement stays **OFF** in the console for the demo so judges can test without registering tokens. |
@@ -106,7 +106,7 @@ firebase deploy --only hosting
 ```
 
 Firebase Hosting serves `index.html` by default. The same files also work on
-any static host (GitHub Pages, Netlify, Vercel) — there is nothing
+any static host (GitHub Pages, Netlify, Vercel), there is nothing
 server-side in this app.
 
 ## Config notes
@@ -136,4 +136,4 @@ server-side in this app.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT, see `LICENSE`.

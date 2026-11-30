@@ -1,4 +1,4 @@
-// Hybrid Notes — Firebase AI Logic hybrid inference demo.
+// Hybrid Notes, Firebase AI Logic hybrid inference demo.
 //
 // Flow:
 //   1. Anonymous Auth sign-in (no account needed).
@@ -11,7 +11,7 @@
 //      could honestly verify (see determineEngine below).
 //   4. Notes are saved to Firestore at users/{uid}/notes/{noteId}.
 //   5. Bodies over 4,000 chars are routed to a cloud-only model instance and
-//      the UI says so — long documents are more reliable in the cloud.
+//      the UI says so, long documents are more reliable in the cloud.
 
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
@@ -58,13 +58,13 @@ const els = {
 };
 
 const SAMPLE_NOTE = {
-  title: "Team sync — Hybrid Notes launch",
+  title: "Team sync: Hybrid Notes launch",
   body: [
     "We met on Monday 30 November 2026 to plan the Hybrid Notes launch for the Firebase #BuildHybridAI hackathon.",
     "Decisions: the app will be a single-page static site with no build step. Notes are saved to Firestore under the anonymous user's id, newest first.",
     "For AI we use Firebase AI Logic in hybrid mode: the model prefers on-device Gemini Nano and falls back to cloud Gemini when the device model is not available. Long notes over 4,000 characters are routed to the cloud model on purpose.",
     "Open items: Amira owns the demo video (under 3 minutes, due 1 December), Budi owns the Devpost write-up, and Citra will test the app on an Android phone with no Gemini Nano to confirm the cloud fallback works.",
-    "Risks: the deadline is 1 December 05:00 WIB, so we cut scope early — no sharing, no tags, no offline sync in this version.",
+    "Risks: the deadline is 1 December 05:00 WIB, so we cut scope early: no sharing, no tags, no offline sync in this version.",
   ].join("\n\n"),
 };
 
@@ -97,7 +97,7 @@ function initFirebase() {
   try {
     firebaseApp = initializeApp(firebaseConfig);
   } catch (err) {
-    setStatusNote(`Firebase init failed: ${err.message} — check config.js.`);
+    setStatusNote(`Firebase init failed: ${err.message}, check config.js.`);
     return false;
   }
   return true;
@@ -128,7 +128,7 @@ function initAI() {
     aiReady = true;
   } catch (err) {
     aiReady = false;
-    setStatusNote(`AI init failed: ${err.message} — check config.js.`);
+    setStatusNote(`AI init failed: ${err.message}, check config.js.`);
   }
 }
 
@@ -163,7 +163,7 @@ function initAuth() {
   });
   signInAnonymously(auth).catch((err) => {
     setChip(els.statusAuth, "Auth: failed", "warn");
-    setStatusNote(`Anonymous sign-in failed: ${err.message} — check config.js.`);
+    setStatusNote(`Anonymous sign-in failed: ${err.message}, check config.js.`);
   });
 }
 
@@ -230,11 +230,11 @@ function buildPrompt(kind, title, body) {
 
 function renderResult({ summary, keyPoints, engine, latencyMs, error }) {
   els.resultCard.hidden = false;
-  els.engineBadge.textContent = engine || "—";
+  els.engineBadge.textContent = engine || "-";
   els.engineBadge.dataset.engine = engine && engine.startsWith("On-device") ? "device" : "cloud";
-  els.latency.textContent = latencyMs == null ? "—" : `${latencyMs} ms`;
-  els.resultSummary.textContent = summary || "—";
-  els.resultKeyPoints.textContent = keyPoints || "—";
+  els.latency.textContent = latencyMs == null ? "-" : `${latencyMs} ms`;
+  els.resultSummary.textContent = summary || "-";
+  els.resultKeyPoints.textContent = keyPoints || "-";
   if (error) {
     els.resultError.hidden = false;
     els.resultError.textContent = error;
@@ -251,7 +251,7 @@ async function runInference(kind) {
     renderResult({
       summary: "",
       keyPoints: "",
-      engine: "—",
+      engine: "-",
       latencyMs: null,
       error: "Write something in the note body first.",
     });
@@ -261,9 +261,9 @@ async function runInference(kind) {
     renderResult({
       summary: "",
       keyPoints: "",
-      engine: "—",
+      engine: "-",
       latencyMs: null,
-      error: "AI is not configured yet — fill in config.js with real Firebase values.",
+      error: "AI is not configured yet, fill in config.js with real Firebase values.",
     });
     return;
   }
@@ -274,7 +274,7 @@ async function runInference(kind) {
   renderResult({
     summary: "Thinking…",
     keyPoints: "Thinking…",
-    engine: longDoc ? "Cloud (Gemini)" : "—",
+    engine: longDoc ? "Cloud (Gemini)" : "-",
     latencyMs: null,
     error: null,
   });
@@ -324,13 +324,13 @@ function notesCollection() {
 
 async function saveNote() {
   if (!currentUser) {
-    setStatusNote("Sign-in is still in progress — try saving again in a moment.");
+    setStatusNote("Sign-in is still in progress, try saving again in a moment.");
     return;
   }
   const title = els.title.value.trim();
   const body = els.body.value.trim();
   if (!title && !body) {
-    setStatusNote("Nothing to save — give the note a title or a body first.");
+    setStatusNote("Nothing to save, give the note a title or a body first.");
     return;
   }
   try {

@@ -1,4 +1,4 @@
-// Hybrid Notes — Firebase configuration.
+// Hybrid Notes, Firebase configuration.
 //
 // REPLACE WITH REAL VALUES FROM FIREBASE CONSOLE:
 // Firebase console -> Project settings -> "Your apps" -> Web app -> SDK setup
